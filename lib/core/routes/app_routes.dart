@@ -8,6 +8,7 @@ class AppRoutes {
   static const String products = '/products';
   static const String productDetail = '/products/detail';
   static const String productForm = '/products/form';
+  static const String variantForm = '/products/variant-form';
   static const String quickRecord = '/quick-record';
   static const String history = '/history';
   static const String opnameReport = '/opname-report';

@@ -3,12 +3,18 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../modules/main_navigation/bindings/main_navigation_binding.dart';
+import '../../modules/main_navigation/views/main_navigation_view.dart';
+import '../../modules/products/bindings/products_binding.dart';
+import '../../modules/products/views/product_catalog_view.dart';
+import '../../modules/products/views/product_detail_view.dart';
+import '../../modules/products/views/product_form_view.dart';
+import '../../modules/products/views/variant_form_view.dart';
 import '../constants/app_colors.dart';
 import 'app_routes.dart';
 
 /// Definisi halaman & route GetX.
-/// Pada Fase 1, layar masih berupa placeholder yang akan diganti
-/// oleh modul sebenarnya pada Fase 3 hingga Fase 6.
+/// Aplikasi langsung membuka `MainNavigationView` tanpa layar login.
 class AppPages {
   AppPages._();
 
@@ -17,10 +23,8 @@ class AppPages {
   static final List<GetPage<dynamic>> routes = [
     GetPage<dynamic>(
       name: AppRoutes.mainNavigation,
-      page: () => const _RoutePlaceholderView(
-        title: 'Gudangku',
-        subtitle: 'Beranda — siap dikembangkan pada fase berikutnya.',
-      ),
+      page: () => const MainNavigationView(),
+      binding: MainNavigationBinding(),
     ),
     GetPage<dynamic>(
       name: AppRoutes.dashboard,
@@ -31,30 +35,28 @@ class AppPages {
     ),
     GetPage<dynamic>(
       name: AppRoutes.products,
-      page: () => const _RoutePlaceholderView(
-        title: 'Katalog Produk & Stok',
-        subtitle: 'Daftar model kerudung, pashmina, segiempat, dan mukena.',
-      ),
+      page: () => const ProductCatalogView(),
+      binding: ProductsBinding(),
     ),
     GetPage<dynamic>(
       name: AppRoutes.productDetail,
-      page: () => const _RoutePlaceholderView(
-        title: 'Detail Produk & Varian',
-        subtitle: 'Daftar varian warna, ukuran, dan lokasi rak.',
-      ),
+      page: () => const ProductDetailView(),
+      binding: ProductDetailBinding(),
     ),
     GetPage<dynamic>(
       name: AppRoutes.productForm,
-      page: () => const _RoutePlaceholderView(
-        title: 'Form Produk & Varian',
-        subtitle: 'Tambah atau ubah informasi produk induk dan varian warna.',
-      ),
+      page: () => const ProductFormView(),
+    ),
+    GetPage<dynamic>(
+      name: AppRoutes.variantForm,
+      page: () => const VariantFormView(),
     ),
     GetPage<dynamic>(
       name: AppRoutes.quickRecord,
       page: () => const _RoutePlaceholderView(
         title: 'Catat Cepat',
-        subtitle: 'Batch input stok masuk, keluar, dan cacat per warna.',
+        subtitle:
+            'Batch input stok masuk, keluar, dan cacat per warna akan hadir di Fase 4.',
       ),
     ),
     GetPage<dynamic>(
