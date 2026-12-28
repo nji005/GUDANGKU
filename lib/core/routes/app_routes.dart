@@ -12,4 +12,5 @@ class AppRoutes {
   static const String quickRecord = '/quick-record';
   static const String history = '/history';
   static const String opnameReport = '/opname-report';
+  static const String stockOpname = '/opname-report/stock-opname';
 }

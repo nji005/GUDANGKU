@@ -9,6 +9,7 @@ import '../../../data/repositories/product_repository.dart';
 import '../../../data/repositories/stock_repository.dart';
 import '../../dashboard/controllers/dashboard_controller.dart';
 import '../../history/controllers/history_controller.dart';
+import '../../opname_report/controllers/opname_report_controller.dart';
 import '../../products/controllers/product_detail_controller.dart';
 import '../../products/controllers/products_controller.dart';
 
@@ -315,6 +316,9 @@ class QuickRecordController extends GetxController {
     }
     if (Get.isRegistered<HistoryController>()) {
       await Get.find<HistoryController>().loadMovements();
+    }
+    if (Get.isRegistered<OpnameReportController>()) {
+      await Get.find<OpnameReportController>().loadReport();
     }
   }
 }

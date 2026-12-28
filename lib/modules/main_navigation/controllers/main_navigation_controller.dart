@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../dashboard/controllers/dashboard_controller.dart';
 import '../../history/controllers/history_controller.dart';
+import '../../opname_report/controllers/opname_report_controller.dart';
 import '../../products/controllers/products_controller.dart';
 
 /// Controller shell navigasi utama (4 tab: Beranda, Produk, Riwayat, Laporan).
@@ -23,6 +24,8 @@ class MainNavigationController extends GetxController {
       Get.find<ProductsController>().loadProducts();
     } else if (index == 2 && Get.isRegistered<HistoryController>()) {
       Get.find<HistoryController>().loadMovements();
+    } else if (index == 3 && Get.isRegistered<OpnameReportController>()) {
+      Get.find<OpnameReportController>().loadReport();
     }
   }
 
@@ -40,6 +43,9 @@ class MainNavigationController extends GetxController {
     }
     if (Get.isRegistered<HistoryController>()) {
       await Get.find<HistoryController>().loadMovements();
+    }
+    if (Get.isRegistered<OpnameReportController>()) {
+      await Get.find<OpnameReportController>().loadReport();
     }
   }
 }
