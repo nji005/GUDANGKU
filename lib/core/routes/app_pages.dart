@@ -10,6 +10,8 @@ import '../../modules/products/views/product_catalog_view.dart';
 import '../../modules/products/views/product_detail_view.dart';
 import '../../modules/products/views/product_form_view.dart';
 import '../../modules/products/views/variant_form_view.dart';
+import '../../modules/quick_record/bindings/quick_record_binding.dart';
+import '../../modules/quick_record/views/quick_record_view.dart';
 import '../constants/app_colors.dart';
 import 'app_routes.dart';
 
@@ -53,11 +55,8 @@ class AppPages {
     ),
     GetPage<dynamic>(
       name: AppRoutes.quickRecord,
-      page: () => const _RoutePlaceholderView(
-        title: 'Catat Cepat',
-        subtitle:
-            'Batch input stok masuk, keluar, dan cacat per warna akan hadir di Fase 4.',
-      ),
+      page: () => const QuickRecordView(),
+      binding: QuickRecordBinding(),
     ),
     GetPage<dynamic>(
       name: AppRoutes.history,

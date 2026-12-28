@@ -34,6 +34,7 @@ class ProductsController extends GetxController {
 
   final RxInt totalActiveModels = 0.obs;
   final RxInt lowStockModelCount = 0.obs;
+  int _loadRequestId = 0;
 
   @override
   void onInit() {
@@ -55,12 +56,14 @@ class ProductsController extends GetxController {
 
   /// Memuat ulang katalog produk beserta ringkasan varian & daftar kategori.
   Future<void> loadProducts() async {
+    final requestId = ++_loadRequestId;
     isLoading.value = true;
     try {
       // Muat seluruh produk aktif terlebih dahulu untuk angka badge & daftar rak.
       final allActive = await _productRepository.getProductsWithSummary(
         includeVariants: true,
       );
+      if (requestId != _loadRequestId) return;
 
       totalActiveModels.value = allActive.length;
       lowStockModelCount.value =
@@ -93,6 +96,7 @@ class ProductsController extends GetxController {
         category: selectedCategory.value,
         includeVariants: true,
       );
+      if (requestId != _loadRequestId) return;
 
       final result = filtered.where((item) {
         if (lowStockOnly.value && !item.hasLowStock) {
@@ -111,7 +115,9 @@ class ProductsController extends GetxController {
 
       products.assignAll(result);
     } finally {
-      isLoading.value = false;
+      if (requestId == _loadRequestId) {
+        isLoading.value = false;
+      }
     }
   }
 
