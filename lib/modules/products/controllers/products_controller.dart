@@ -3,6 +3,8 @@ import 'package:get/get.dart';
 
 import '../../../core/routes/app_routes.dart';
 import '../../../data/repositories/product_repository.dart';
+import '../../dashboard/controllers/dashboard_controller.dart';
+import '../../history/controllers/history_controller.dart';
 
 /// Controller untuk layar Katalog Produk & Stok (`ProductCatalogView`).
 class ProductsController extends GetxController {
@@ -161,6 +163,7 @@ class ProductsController extends GetxController {
     final result = await Get.toNamed<dynamic>(AppRoutes.productForm);
     if (result == true) {
       await loadProducts();
+      await _syncSiblingTabs();
     }
   }
 
@@ -170,5 +173,15 @@ class ProductsController extends GetxController {
       arguments: productId,
     );
     await loadProducts();
+    await _syncSiblingTabs();
+  }
+
+  Future<void> _syncSiblingTabs() async {
+    if (Get.isRegistered<DashboardController>()) {
+      await Get.find<DashboardController>().loadDashboard();
+    }
+    if (Get.isRegistered<HistoryController>()) {
+      await Get.find<HistoryController>().loadMovements();
+    }
   }
 }

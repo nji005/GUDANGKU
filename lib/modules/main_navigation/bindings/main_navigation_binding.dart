@@ -3,11 +3,13 @@ import 'package:get/get.dart';
 import '../../../data/repositories/product_repository.dart';
 import '../../../data/repositories/stock_repository.dart';
 import '../../../data/services/image_storage_service.dart';
+import '../../dashboard/controllers/dashboard_controller.dart';
+import '../../history/controllers/history_controller.dart';
 import '../../products/controllers/products_controller.dart';
 import '../controllers/main_navigation_controller.dart';
 
 /// Binding utama saat aplikasi dibuka — mendaftarkan repository, service,
-/// controller shell navigasi, dan controller tab yang aktif.
+/// controller shell navigasi, serta controller tab utama.
 class MainNavigationBinding extends Bindings {
   @override
   void dependencies() {
@@ -20,7 +22,9 @@ class MainNavigationBinding extends Bindings {
     if (!Get.isRegistered<ImageStorageService>()) {
       Get.put<ImageStorageService>(ImageStorageService(), permanent: true);
     }
+    Get.put<DashboardController>(DashboardController());
     Get.put<ProductsController>(ProductsController());
+    Get.put<HistoryController>(HistoryController());
     Get.put<MainNavigationController>(MainNavigationController());
   }
 }

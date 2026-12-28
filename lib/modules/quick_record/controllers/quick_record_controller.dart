@@ -7,6 +7,8 @@ import '../../../data/models/stock_movement_model.dart';
 import '../../../data/models/variant_model.dart';
 import '../../../data/repositories/product_repository.dart';
 import '../../../data/repositories/stock_repository.dart';
+import '../../dashboard/controllers/dashboard_controller.dart';
+import '../../history/controllers/history_controller.dart';
 import '../../products/controllers/product_detail_controller.dart';
 import '../../products/controllers/products_controller.dart';
 
@@ -302,11 +304,17 @@ class QuickRecordController extends GetxController {
   }
 
   Future<void> _refreshDependentControllers() async {
+    if (Get.isRegistered<DashboardController>()) {
+      await Get.find<DashboardController>().loadDashboard();
+    }
     if (Get.isRegistered<ProductsController>()) {
       await Get.find<ProductsController>().loadProducts();
     }
     if (Get.isRegistered<ProductDetailController>()) {
       await Get.find<ProductDetailController>().loadDetail();
+    }
+    if (Get.isRegistered<HistoryController>()) {
+      await Get.find<HistoryController>().loadMovements();
     }
   }
 }

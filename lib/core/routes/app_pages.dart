@@ -3,6 +3,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../modules/dashboard/bindings/dashboard_binding.dart';
+import '../../modules/dashboard/views/dashboard_view.dart';
+import '../../modules/history/bindings/history_binding.dart';
+import '../../modules/history/views/history_view.dart';
 import '../../modules/main_navigation/bindings/main_navigation_binding.dart';
 import '../../modules/main_navigation/views/main_navigation_view.dart';
 import '../../modules/products/bindings/products_binding.dart';
@@ -30,10 +34,8 @@ class AppPages {
     ),
     GetPage<dynamic>(
       name: AppRoutes.dashboard,
-      page: () => const _RoutePlaceholderView(
-        title: 'Beranda',
-        subtitle: 'Ringkasan stok gudang tekstil muslimah.',
-      ),
+      page: () => const DashboardView(),
+      binding: DashboardBinding(),
     ),
     GetPage<dynamic>(
       name: AppRoutes.products,
@@ -60,10 +62,8 @@ class AppPages {
     ),
     GetPage<dynamic>(
       name: AppRoutes.history,
-      page: () => const _RoutePlaceholderView(
-        title: 'Riwayat / Kartu Stok',
-        subtitle: 'Catatan mutasi stok permanen per varian.',
-      ),
+      page: () => const HistoryView(),
+      binding: HistoryBinding(),
     ),
     GetPage<dynamic>(
       name: AppRoutes.opnameReport,

@@ -7,6 +7,8 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/empty_state_widget.dart';
 import '../../../shared/widgets/floating_pill_navbar.dart';
+import '../../dashboard/views/dashboard_view.dart';
+import '../../history/views/history_view.dart';
 import '../../products/views/product_catalog_view.dart';
 import '../controllers/main_navigation_controller.dart';
 
@@ -24,23 +26,11 @@ class MainNavigationView extends GetView<MainNavigationController> {
           Obx(
             () => IndexedStack(
               index: controller.currentIndex.value,
-              children: [
+              children: const [
+                DashboardView(),
+                ProductCatalogView(),
+                HistoryView(),
                 _TabPlaceholderScreen(
-                  title: 'Beranda',
-                  subtitle:
-                      'Ringkasan KPI stok, aksi cepat, dan peringatan stok menipis akan hadir di Fase 5.',
-                  icon: Icons.home_outlined,
-                  actionLabel: 'Buka Katalog Produk',
-                  onAction: () => controller.switchTab(1),
-                ),
-                const ProductCatalogView(),
-                const _TabPlaceholderScreen(
-                  title: 'Riwayat / Kartu Stok',
-                  subtitle:
-                      'Catatan mutasi stok permanen dikelompokkan per tanggal akan hadir di Fase 5.',
-                  icon: Icons.history_rounded,
-                ),
-                const _TabPlaceholderScreen(
                   title: 'Laporan & Stock Opname',
                   subtitle:
                       'Hitung fisik opname, rekap bulanan, sinkronisasi Cloudinary, dan ekspor PDF/CSV akan hadir di Fase 6.',
@@ -74,15 +64,11 @@ class _TabPlaceholderScreen extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.icon,
-    this.actionLabel,
-    this.onAction,
   });
 
   final String title;
   final String subtitle;
   final IconData icon;
-  final String? actionLabel;
-  final VoidCallback? onAction;
 
   @override
   Widget build(BuildContext context) {
@@ -136,8 +122,6 @@ class _TabPlaceholderScreen extends StatelessWidget {
               icon: icon,
               title: title,
               subtitle: subtitle,
-              actionLabel: actionLabel,
-              onAction: onAction,
             ),
           ],
         ),
