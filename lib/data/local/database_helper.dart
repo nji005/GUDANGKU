@@ -28,7 +28,10 @@ class DatabaseHelper {
   }
 
   /// Membuka database pada lokasi kustom (berguna untuk isolasi unit test / in-memory DB).
-  Future<Database> openAtPath(String path) async {
+  Future<Database> openAtPath(
+    String path, {
+    bool singleInstance = false,
+  }) async {
     await close();
     _database = await openDatabase(
       path,
@@ -36,6 +39,7 @@ class DatabaseHelper {
       onConfigure: _onConfigure,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
+      singleInstance: singleInstance,
     );
     return _database!;
   }
